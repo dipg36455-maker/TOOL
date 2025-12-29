@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MultiTools Hub - Free online tools for images, PDFs, documents, and more. Compress, convert, edit, and optimize files with our easy-to-use web tools.">
+    <meta name="keywords" content="online tools, image tools, PDF tools, document tools, file converter, image compressor, PDF editor, free tools">
+    <meta name="author" content="MultiTools Hub">
+    <title>MultiTools Hub - Free Online Tools for Images & PDFs</title>
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="MultiTools Hub - Free Online Tools for Images & PDFs">
+    <meta property="og:description" content="Compress, convert, edit, and optimize files with our collection of free online tools.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* === CSS Variables === */
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --primary-light: #818cf8;
+            --secondary: #10b981;
+            --secondary-dark: #0da271;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark-bg: #111827;
+            --dark-surface: #1f2937;
+            --light-bg: #f9fafb;
+            --light-surface: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 6px 12px -2px rgba(0, 0, 0, 0.1), 0 3px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 5px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s ease;
+        }
+
+        /* === Global Styles === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === Typography === */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* === Header & Navigation === */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(79, 70, 229, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* === Hero Section === */
+        .hero {
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .tool-visual {
+            background-color: white;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .tool-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .tool-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .visual-tool-card {
+            background-color: #f9fafb;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .visual-tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .visual-tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .visual-tool-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* === Stats Section === */
+        .stats {
+            background-color: var(--light-surface);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* === Categories Section === */
+        .categories {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .category-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .category-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .tool-count {
+            display: inline-block;
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* === Featured Tools Section === */
+        .featured-tools {
+            padding: 5rem 0;
+            background-color: #f8fafc;
+            border-radius: var(--radius-xl);
+            margin: 3rem 0;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .tool-header h3 {
+            font-size: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .tool-badge {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .tool-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tool-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* === Testimonials Section === */
+        .testimonials {
+            padding: 5rem 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-content::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 4rem;
+            color: rgba(79, 70, 229, 0.1);
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* === CTA Section === */
+        .cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius-xl);
+            margin: 4rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0C800,50,200,50,0,0Z" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-white:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* === Footer === */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 5rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--dark-surface);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+
+        /* === Responsive Design === */
+        @media (max-width: 1200px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.25rem; }
+            .hero-text h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tool-card-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 20px;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            
+            .category-cards,
+            .tool-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn-large {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .category-card,
+            .tool-card,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+            
+            .cta {
+                padding: 4rem 0;
+            }
+            
+            .cta h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* === Animations === */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* === Utility Classes === */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .hidden { display: none !important; }
+        
+        /* === Search Bar === */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto 3rem;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            padding-left: 3rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background-color: white;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.25rem;
+        }
+        
+        /* === Tool Categories Filter === */
+        .tool-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-filter {
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-filter:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .category-filter.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MultiTools Hub</h1>
+                        <div class="tagline">All-in-one online tools for your files</div>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="active"><i class="fas fa-home nav-icon"></i> Home</a></li>
+                        <li><a href="#tools"><i class="fas fa-tools nav-icon"></i> All Tools</a></li>
+                        <li><a href="#categories"><i class="fas fa-th-large nav-icon"></i> Categories</a></li>
+                        <li><a href="#features"><i class="fas fa-star nav-icon"></i> Features</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle nav-icon"></i> About</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                    <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="animate__animated animate__fadeInDown">All Your File Tools in One Place</h1>
+                    <p class="animate__animated animate__fadeInUp animate__delay-1s">Compress, convert, edit, and optimize images, PDFs, documents, and more with our free online tools. No installation required.</p>
+                    
+                    <div class="hero-buttons animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="#tools" class="btn btn-primary btn-large"><i class="fas fa-rocket"></i> Explore Tools</a>
+                        <a href="#how-it-works" class="btn btn-outline btn-large"><i class="fas fa-play-circle"></i> How It Works</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate__animated animate__fadeInRight">
+                    <div class="tool-visual floating">
+                        <div class="tool-card-grid">
+                            <div class="visual-tool-card">
+                                <div class="visual-tool-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <h4>Image Compressor</h4>
+                                <p>Reduce image size</p>
+                            </div>
+                            <div class="visual-tool-card">
+                                <div class="visual-tool-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>PDF Merger</h4>
+                                <p>Combine PDF files</p>
+                            </div>
+                            <div class="visual-tool-card">
+                                <div class="visual-tool-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <h4>Format Converter</h4>
+                                <p>Convert file types</p>
+                            </div>
+                            <div class="visual-tool-card">
+                                <div class="visual-tool-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <h4>Image Editor</h4>
+                                <p>Edit photos online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <span class="stat-number" id="toolCount">50+</span>
+                <span class="stat-label">Free Tools</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="userCount">250K+</span>
+                <span class="stat-label">Monthly Users</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="processedCount">5M+</span>
+                <span class="stat-label">Files Processed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="rating">4.8</span>
+                <span class="stat-label">User Rating</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="container">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search for tools (e.g., 'compress image', 'merge PDF', 'convert to JPG')" id="searchInput">
+        </div>
+    </section>
+
+    <!-- Tool Categories Filter -->
+    <section class="container">
+        <div class="tool-categories" id="toolCategories">
+            <div class="category-filter active" data-category="all">
+                <i class="fas fa-th"></i> All Tools
+            </div>
+            <div class="category-filter" data-category="image">
+                <i class="fas fa-file-image"></i> Image Tools
+            </div>
+            <div class="category-filter" data-category="pdf">
+                <i class="fas fa-file-pdf"></i> PDF Tools
+            </div>
+            <div class="category-filter" data-category="document">
+                <i class="fas fa-file-alt"></i> Document Tools
+            </div>
+            <div class="category-filter" data-category="video">
+                <i class="fas fa-file-video"></i> Video Tools
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tools Section -->
+    <section class="featured-tools" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Tools</h2>
+                <p>Our most popular tools used by thousands daily</p>
+            </div>
+            
+            <div class="tool-grid" id="toolsGrid">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="#" class="btn btn-primary btn-large"><i class="fas fa-eye"></i> View All Tools</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tool Categories</h2>
+                <p>Browse our tools by category to find exactly what you need</p>
+            </div>
+            
+            <div class="category-cards">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <h3>Image Tools</h3>
+                    <p>Compress, resize, convert, edit, and optimize images in various formats including JPG, PNG, WebP, and GIF.</p>
+                    <span class="tool-count">15+ Tools</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>PDF Tools</h3>
+                    <p>Merge, split, compress, convert, edit, and protect PDF documents with our comprehensive PDF toolkit.</p>
+                    <span class="tool-count">12+ Tools</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Document Tools</h3>
+                    <p>Convert between document formats (DOC, DOCX, TXT, RTF), compress files, and extract text from documents.</p>
+                    <span class="tool-count">8+ Tools</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <h3>Video Tools</h3>
+                    <p>Convert video formats, compress video files, extract audio, and create GIFs from video clips.</p>
+                    <span class="tool-count">6+ Tools</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                    <h3>Audio Tools</h3>
+                    <p>Convert audio formats, compress audio files, trim audio clips, and extract audio from video files.</p>
+                    <span class="tool-count">5+ Tools</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </div>
+                    <h3>Compression Tools</h3>
+                    <p>Reduce file sizes for images, videos, PDFs, and documents while maintaining quality.</p>
+                    <span class="tool-count">10+ Tools</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Users Say</h2>
+                <p>Thousands of users trust our tools for their daily file processing needs</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"As a graphic designer, I use the image compression and conversion tools daily. They save me hours of work and the quality is always excellent."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SD</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The PDF merger and splitter tools have been a lifesaver for my small business. I can now handle all my document needs without expensive software."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <h4>Michael Rodriguez</h4>
+                            <p>Small Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"I love how fast and easy to use these tools are. The interface is intuitive and I never have to worry about my files being uploaded to servers."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AJ</div>
+                        <div class="author-info">
+                            <h4>Alex Chen</h4>
+                            <p>University Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to optimize your workflow?</h2>
+                <p>Join thousands of users who save time and money with our free online tools. No registration required.</p>
+                <a href="#tools" class="btn btn-white"><i class="fas fa-rocket"></i> Start Using Tools Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MultiTools Hub</h3>
+                    <p>Your one-stop solution for all file processing needs. Free, fast, and secure online tools for images, PDFs, documents, and more.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#tools"><i class="fas fa-chevron-right"></i> All Tools</a></li>
+                        <li><a href="#categories"><i class="fas fa-chevron-right"></i> Categories</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Image Compressor</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> PDF Merger</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> File Converter</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Video Compressor</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Document Editor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> support@multitoolshub.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, San Francisco, CA</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; 2023 MultiTools Hub. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const toolsGrid = document.getElementById('toolsGrid');
+        
+        // Tool data
+        const tools = [
+            {
+                id: 1,
+                name: "Image Compressor",
+                description: "Reduce image file size while maintaining quality. Supports JPG, PNG, WebP, and GIF.",
+                category: "image",
+                icon: "compress",
+                badge: "Popular",
+                stats: { users: "50K", rating: "4.9" }
+            },
+            {
+                id: 2,
+                name: "PDF Merger",
+                description: "Combine multiple PDF files into a single document in seconds.",
+                category: "pdf",
+                icon: "file-pdf",
+                badge: "New",
+                stats: { users: "35K", rating: "4.8" }
+            },
+            {
+                id: 3,
+                name: "File Converter",
+                description: "Convert between image, document, PDF, and video formats with ease.",
+                category: "document",
+                icon: "exchange-alt",
+                badge: "Featured",
+                stats: { users: "75K", rating: "4.7" }
+            },
+            {
+                id: 4,
+                name: "Image Resizer",
+                description: "Resize images to specific dimensions or scale them by percentage.",
+                category: "image",
+                icon: "expand-arrows-alt",
+                badge: "",
+                stats: { users: "42K", rating: "4.6" }
+            },
+            {
+                id: 5,
+                name: "PDF Splitter",
+                description: "Split PDF files into multiple documents or extract specific pages.",
+                category: "pdf",
+                icon: "cut",
+                badge: "",
+                stats: { users: "28K", rating: "4.8" }
+            },
+            {
+                id: 6,
+                name: "Document Compressor",
+                description: "Reduce the size of Word, Excel, and PowerPoint files without losing quality.",
+                category: "document",
+                icon: "file-archive",
+                badge: "",
+                stats: { users: "19K", rating: "4.5" }
+            },
+            {
+                id: 7,
+                name: "Video Compressor",
+                description: "Compress video files to reduce size while keeping good visual quality.",
+                category: "video",
+                icon: "video",
+                badge: "Popular",
+                stats: { users: "31K", rating: "4.7" }
+            },
+            {
+                id: 8,
+                name: "Image to PDF",
+                description: "Convert images to PDF format, with options for single or multiple images.",
+                category: "image",
+                icon: "file-export",
+                badge: "",
+                stats: { users: "38K", rating: "4.8" }
+            },
+            {
+                id: 9,
+                name: "PDF to Word",
+                description: "Convert PDF files to editable Word documents while preserving formatting.",
+                category: "pdf",
+                icon: "file-word",
+                badge: "",
+                stats: { users: "45K", rating: "4.6" }
+            }
+        ];
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial tools
+            renderTools(tools);
+            
+            // Set up mobile menu
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('hidden');
+            });
+            
+            // Set up category filters
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    // Update active filter
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    filter.classList.add('active');
+                    
+                    // Filter tools
+                    const category = filter.dataset.category;
+                    const filteredTools = category === 'all' 
+                        ? tools 
+                        : tools.filter(tool => tool.category === category);
+                    
+                    renderTools(filteredTools);
+                });
+            });
+            
+            // Set up search functionality
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                if (searchTerm.length === 0) {
+                    // If search is empty, show tools based on active filter
+                    const activeFilter = document.querySelector('.category-filter.active');
+                    const category = activeFilter.dataset.category;
+                    const filteredTools = category === 'all' 
+                        ? tools 
+                        : tools.filter(tool => tool.category === category);
+                    
+                    renderTools(filteredTools);
+                } else {
+                    // Filter tools by search term
+                    const filteredTools = tools.filter(tool => 
+                        tool.name.toLowerCase().includes(searchTerm) || 
+                        tool.description.toLowerCase().includes(searchTerm) ||
+                        tool.category.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    renderTools(filteredTools);
+                }
+            });
+            
+            // Animate stats
+            animateStats();
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Render tools to the grid
+        function renderTools(toolsArray) {
+            toolsGrid.innerHTML = '';
+            
+            if (toolsArray.length === 0) {
+                toolsGrid.innerHTML = `
+                    <div class="text-center" style="grid-column: 1 / -1; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;"></i>
+                        <h3>No tools found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            toolsArray.forEach(tool => {
+                const toolCard = document.createElement('div');
+                toolCard.className = 'tool-card';
+                toolCard.innerHTML = `
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-${tool.icon}"></i>
+                        </div>
+                        <h3>${tool.name}</h3>
+                        ${tool.badge ? `<span class="tool-badge">${tool.badge}</span>` : ''}
+                    </div>
+                    <p class="tool-description">${tool.description}</p>
+                    <div class="tool-actions">
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <i class="fas fa-users"></i>
+                                <span>${tool.stats.users}</span>
+                            </div>
+                            <div class="tool-stat">
+                                <i class="fas fa-star"></i>
+                                <span>${tool.stats.rating}</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem;">Use Tool</a>
+                    </div>
+                `;
+                
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+        
+        // Animate statistics counters
+        function animateStats() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = parseInt(counter.getAttribute('data-target') || counter.textContent.replace(/[^0-9]/g, ''));
+                    const count = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                    const increment = Math.ceil(target / speed);
+                    
+                    if (count < target) {
+                        counter.textContent = (count + increment).toLocaleString() + (counter.id === 'rating' ? '' : '+');
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.textContent = target.toLocaleString() + (counter.id === 'rating' ? '' : '+');
+                    }
+                };
+                
+                updateCount();
+            });
+        }
+        
+        // Add scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.category-card, .tool-card, .testimonial-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
